@@ -1,0 +1,164 @@
+Página simples em python usando flask
+# Importar o módulo flask
+from flask import Flask, render_template
+
+# Criar uma instância da classe Flask
+app = Flask(__name__)
+
+# Definir a rota para a página inicial
+@app.route("/")
+def index():
+    # Renderizar o template index.html
+    return render_template("index.html")
+
+# Definir a rota para a página sobre
+@app.route("/sobre")
+def sobre():
+    # Renderizar o template sobre.html
+    return render_template("sobre.html")
+
+# Executar o aplicativo se o script for o principal
+if __name__ == "__main__":
+    app.run(debug=True)
+
+para instalar o flask terminal do VS code e 
+digite: pipe install flask 
+
+é necessário criar uma pasta escrito 'templates' dentro da pasta onde está o código python ,para usar arquivos html na pasta do projeto do site, todos os códigos para o site deverão está nesta página. a função criada é para chamar esses templates(pycharme)no vscode deu ruim.
+É necessário um pouco de noção de html. body onde aparecerá o texto <p> seu texto</p> 
+
+
+Saber se o windows tem o python instalado: python --version (CMD) 
+chamar o python no cmd: python   
+se tiver, é possivel usa-lo pelo terminal, para sair exit ()
+Salvar arquivo como  arquivo python 
+digite o comando no notepad e salve como .py 13:00
+abrir python no visual studio ctrl+shift+p
+
+
+Django
+
+Baixar e instalar o Python (disponível em: https://www.python.org/).
+Instalar o Django (no pip, digitar o comando: pip install Django).
+Utilizar outro editor de texto (opcional):
+Por padrão, o editor de texto instalado juntamente com o Python é o IDLE, mas você pode utilizar outro editor, como o Notepad++ ou o VS Code.
+Escolher um sistema de gerenciamento de banco de dados (Django suporta os SGBDs: SQLite, PostreSQL, Oracle e SQL Server, Firebird, etc.).
+Fazer o Deployment da aplicação web:
+Escolher a opção desejada para hospedar suas aplicações, como: Heroku, PythonAnywhere, DigitalOceam, etc.
+
+Em geral, o processo de desenvolvimento de aplicações utilizando o Django segue as seguintes etapas:
+Criação do modelo.
+Criação do serializador.
+Criação da visão.
+Deployment.
+
+Com o Python e o Django já instalados em sua máquina (para mais detalhes, consulte a documentação disponível em: https://docs.djangoproject.com/pt-br/3.2/intro/install/), primeiramente, vamos criar um novo projeto, denominado “minhapi”, e uma nova API, denominada “musica”, utilizando o terminal (ou PowerShell) e digitando os seguintes comandos:
+
+django-admin startproject minhapi
+cd minhapi
+python manage.py startapp musica
+
+Depois, deve-se fazer as migrações (não é objetivo deste capítulo se aprofundar sobre o uso de banco de dados e outras formas de armazenamento em Django). Podemos fazer isso executando este código:
+
+python manage.py makemigratios
+python manage.py migrate
+
+Dentro de minhapi/settings.py, deve-se inserir o aplicativo musica que foi criado e o app rest_framework da seguinte maneira:
+
+= ['django.contrib.admin','django.contrib.auth','django.contrib.contenttypes‘,'django.contrib.sessions‘,'django.contrib.messages‘,'django.contrib.staticfiles‘,‘musica’,'rest_framework‘]
+
+A criação do primeiro modelo será bem simples (representa uma música) e deverá ser criado dentro de minhapi/models.py da seguinte maneira:
+
+from django.db import models
+ 
+class Musicas(models.Model):
+	class Meta:
+		db_table = 'musica'
+		nome = models.CharField(max_length=100)
+		duracao = models.IntegerField()
+	def __str__(self):
+	return self.title
+
+Para a implementação de uma aplicação web e disponibilização de seus dados na internet, é necessário criar um modo para serializar os dados em representações, como XML ou JSON.
+Para isso, o Django fornece a classe ModelSerialize. Então, nós criaremos um arquivo serializers.py em “minhapi”, conforme:
+
+from rest_framework import generics
+from .models import Musicas
+from .serializers import MusicasSerializer
+ 
+class MusicasList(generics.ListCreateAPIView):
+	queryset = Musicas.objects.all()
+	serializer_class = MusicasSerializer
+
+Nesse código, model recebe o modelo que será serializado e fields recebe os campos do modelo que serão serializados. Para a serialização de todos os campos, deve-se utilizar all. 
+Depois da criação do modelo e do serializador, vamos criar a nossa view. Para isso, vamos usar as visões genéricas, chamadas generic class-based views. No nosso exemplo, vamos utilizar essas visões para implementar os métodos POST e GET. Para isso, vá até minhapi/views.py e insira o seguinte código:
+
+from django.conf.urls import url
+from . import views
+ 
+urlpatterns = [	url(r'^musicas/$',views.MusicasList.as_view(),name='musica-list'),]	
+
+Por último, vamos executar nossa aplicação utilizando o comando:
+$ python manage.py runserver
+
+O Django fornece uma API para o teste das aplicações desenvolvidas. Para utilizar, acesse em seu navegador: http://127.0.0.1:8000/musicas/. No seu navegador, deverá aparecer uma interface.
+
+ESTUDO DE CASO
+Imagine que você precisa construir um web service para consultar os dados dos alunos em sistemas remotos. Os dados consultados dos alunos são: nome, e-mail, curso e matrícula. Como você faria o modelo para consulta ou consumo desses dados? Dê sugestões de como você resolveria esse problema procurando utilizar um framework para agilizar o trabalho de construção dessa API de cadastro.
+
+RESOLUÇÃO DO ESTUDO DE CASO
+Como dito no enunciado, você pode dar suas sugestões para resolver esse problema, inclusive utilizar qualquer linguagem de programação de sua preferência para consumir serviços de web services de cadastro de alunos já disponíveis na internet. Você pode também sugerir o consumo desses dados utilizando a extensão Boomerang, que você aprendeu nas aulas anteriores e que pode facilitar seu trabalho.
+Pode também utilizar qualquer framework para a resolução deste estudo de caso, e aqui será apresentado um exemplo de resolução utilizando o Django. A seguir, são apresentados os passos fundamentais para a criação da API de cadastro de alunos.
+Passo 1) Crie o novo projeto e novo app, conforme:
+
+django-admin startproject estudo 
+django-admin startapp cadastro
+Passo 2) Sincronize o banco de dados utilizando os comandos:
+
+python manage.py makemigratios
+python manage.py migrate
+Passo 3) Dentro de estudo/settings.py insera o aplicativo cadastro que foi criado e o app rest_framework da seguinte maneira:
+
+INSTALLED_APPS 
+= ['django.contrib.admin','django.contrib.auth','django.contrib.contenttypes‘,'django.contrib.sessions‘,'django.contrib.messages‘,'django.contrib.staticfiles‘,‘cadastro’,'rest_framework‘]
+Passo 4) Crie um modelo.
+O modelo representa um cadastro e deverá ser criado dentro de cadastro/models.py da seguinte maneira:
+
+from django.db import models
+ 
+class Cadastro(models.Model):
+	class Meta:
+		db_table = cadastro
+		nome = models.CharField(max_length=100)
+                       email = models.CharField(max_length=100)
+                       curso = models.CharField(max_length=100)
+		matricula = models.IntegerField()
+	def __str__(self):
+	return self.title
+Passo 5) Crie o serializador.
+Vá até estudo/cadastro/views.py e inclua o seguinte código:
+
+from rest_framework import generics
+from .models import Cadastro
+from .serializers import CadastroSerializer
+ 
+class CadastroList(generics.ListCreateAPIView):
+	queryset = Cadastro.objects.all()
+	serializer_class = CadastroSerializer
+Passo 6) Crie a view.
+Vá atéestudo/urls.pye inclua os códigos:
+
+from django.conf.urls import url
+from . import views
+ 
+urlpatterns = [	url(r'^cadastro/$',views.CadastroList.as_view(),name='cadastro-list'),]	
+Passo 7) Acesse a view.
+
+from django.conf.urls import url,include
+from django.contrib import admin
+ 
+urlpatterns = [url(r'^', include(estudo.urls')),url(r'^admin/', admin.site.urls),]
+Passo 8) Teste o API no navegador.
+Por último, vamos testar nosso API através do aceso à URL:
+http://127.0.0.1:8000/cadastro
+
