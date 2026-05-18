@@ -1,2 +1,2 @@
-# Pythonredes
- Comandos realizado pelo Nicbr 
+# Python para redes
+Comandos básicos em python
