@@ -1,7 +1,10 @@
 # Iremos desenvolver um Keylogger, uma aplicação que captura tudo que for digitatdo e armazenar em
-# arquivo .txt e ficara executando em segundo plano. 
+# um arquivo .txt que ficara executando em segundo plano. 
 # instale a biblioteca pynput no terminal do vs code pip install pynput
-# Para rodar essa aplicação digite python .\keylogger.py na cli do VS
+# Para rodar essa aplicação digite python .\keylogger.py na cli do VS para para parar feche
+# o terminal. Para essa aplicação rodar em segundo plano no modo invisível digite
+# ren .\keylogger.py .\keylogger.pyw   na hora de rodar o script (para windows) 
+# Esse comando irá mudar a exetensão do arquivo para pyw, ou renomeie de .py para .pyw
 
 from pynput import keyboard
 
